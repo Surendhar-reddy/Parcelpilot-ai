@@ -14,16 +14,16 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
-from backend.agent.llm_client import LLMClient, ToolCall
-from backend.agent.prompts import build_system_prompt
-from backend.agent.state import ChatTurnResult, PendingAction, ToolActivity
-from backend.agent.tool_schemas import ACTIVITY_LABELS, TOOLS
-from backend.database import repository as repo
-from backend.database.repository import UserContext
-from backend.tools import actions as actions_tool
-from backend.tools import data as data_tool
-from backend.tools import documents as documents_tool
-from backend.tools import policy as policy_tool
+from agent.llm_client import LLMClient, ToolCall
+from agent.prompts import build_system_prompt
+from agent.state import ChatTurnResult, PendingAction, ToolActivity
+from agent.tool_schemas import ACTIVITY_LABELS, TOOLS
+from database import repository as repo
+from database.repository import UserContext
+from tools import actions as actions_tool
+from tools import data as data_tool
+from tools import documents as documents_tool
+from tools import policy as policy_tool
 
 
 def _dispatch_tool(db: Session, name: str, params: dict, user_context: UserContext) -> dict:

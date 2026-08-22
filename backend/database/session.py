@@ -3,8 +3,8 @@ from __future__ import annotations
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker
 
-from backend.config import settings
-from backend.database.models import Base
+from config import settings
+from database.models import Base
 
 settings.sqlite_path = settings.resolve_path(settings.sqlite_path)
 settings.sqlite_path.parent.mkdir(parents=True, exist_ok=True)

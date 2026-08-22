@@ -16,7 +16,7 @@ from typing import Optional
 
 from sqlalchemy.orm import Session
 
-from backend.database.models import Account, Order, Ticket, DatasetMeta, ActionAudit
+from database.models import Account, Order, Ticket, DatasetMeta, ActionAudit
 
 
 class AccessDeniedError(Exception):

@@ -25,8 +25,8 @@ import pymupdf
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 
-from backend.config import settings
-from backend.rag.document_registry import DOCUMENT_REGISTRY
+from config import settings
+from rag.document_registry import DOCUMENT_REGISTRY
 
 CHUNKS_PATH = settings.resolve_path(settings.vector_store_path)
 

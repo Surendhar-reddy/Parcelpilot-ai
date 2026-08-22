@@ -13,7 +13,7 @@ from dataclasses import dataclass
 
 from fastapi import Header, HTTPException
 
-from backend.database.repository import UserContext
+from database.repository import UserContext
 
 # Demo users, keyed by user_id. In a real system this would be a users table
 # with real credential verification; out of scope for this assessment.

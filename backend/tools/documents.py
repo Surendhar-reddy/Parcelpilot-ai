@@ -11,8 +11,8 @@ from __future__ import annotations
 
 from typing import Optional
 
-from backend.database.repository import UserContext
-from backend.rag.retrieval import get_store
+from database.repository import UserContext
+from rag.retrieval import get_store
 
 
 def search_documents(

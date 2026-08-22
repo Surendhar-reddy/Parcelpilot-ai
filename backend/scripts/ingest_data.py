@@ -23,9 +23,9 @@ import pandas as pd
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))  # repo root
 
-from backend.config import settings
-from backend.database.models import Account, Order, Ticket, DatasetMeta
-from backend.database.session import SessionLocal, init_db
+from config import settings
+from database.models import Account, Order, Ticket, DatasetMeta
+from database.session import SessionLocal, init_db
 
 EXPECTED_COUNTS = {"accounts": 4, "orders": 6, "tickets": 7}
 

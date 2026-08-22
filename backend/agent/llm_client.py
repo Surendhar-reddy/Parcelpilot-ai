@@ -98,7 +98,7 @@ class GeminiLLMClient(LLMClient):
 
 
 def build_llm_client() -> LLMClient:
-    from backend.config import settings
+    from config import settings
     if settings.llm_provider == "gemini":
         if not settings.gemini_api_key:
             raise RuntimeError("GEMINI_API_KEY not set.")

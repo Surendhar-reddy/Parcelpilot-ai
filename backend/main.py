@@ -9,17 +9,17 @@ from fastapi.middleware.cors import CORSMiddleware
 from pydantic import BaseModel
 from sqlalchemy.orm import Session
 
-from backend.agent.llm_client import build_llm_client
-from backend.agent.orchestrator import run_agent_turn
-from backend.auth import DEMO_USERS, login as auth_login, resolve_session
-from backend.config import settings
-from backend.database import repository as repo
-from backend.database.repository import UserContext
-from backend.database.session import get_session, init_db
-from backend.rag.ingest import run_ingestion as run_document_ingestion
-from backend.scripts.ingest_data import run_ingestion as run_structured_ingestion
-from backend.tools import actions as actions_tool
-from backend.tools import data as data_tool
+from agent.llm_client import build_llm_client
+from agent.orchestrator import run_agent_turn
+from auth import DEMO_USERS, login as auth_login, resolve_session
+from config import settings
+from database import repository as repo
+from database.repository import UserContext
+from database.session import get_session, init_db
+from rag.ingest import run_ingestion as run_document_ingestion
+from scripts.ingest_data import run_ingestion as run_structured_ingestion
+from tools import actions as actions_tool
+from tools import data as data_tool
 
 _startup_status = {
     "database_initialized": False,

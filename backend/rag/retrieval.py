@@ -27,7 +27,7 @@ from typing import Optional
 from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
-from backend.config import settings
+from config import settings
 
 
 CHUNKS_PATH = settings.resolve_path(settings.vector_store_path)

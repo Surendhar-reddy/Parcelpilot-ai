@@ -12,10 +12,10 @@ from dataclasses import asdict
 
 from sqlalchemy.orm import Session
 
-from backend.database import repository as repo
-from backend.database.repository import AccessDeniedError, UserContext
-from backend.services import calculations as calc
-from backend.services import reliability
+from database import repository as repo
+from database.repository import AccessDeniedError, UserContext
+from services import calculations as calc
+from services import reliability
 
 
 def calculate_cancellation_eligibility(db: Session, order_id: str, user_context: UserContext) -> dict:

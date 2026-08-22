@@ -20,8 +20,8 @@ import time
 
 from sqlalchemy.orm import Session
 
-from backend.database import repository as repo
-from backend.database.repository import AccessDeniedError, UserContext
+from database import repository as repo
+from database.repository import AccessDeniedError, UserContext
 
 VALID_SEVERITIES = {"P1", "P2", "P3"}
 CONFIRMATION_TTL_SECONDS = 600

@@ -8,7 +8,7 @@ calculations.py respectively, regardless of what this prompt says.
 """
 from __future__ import annotations
 
-from backend.database.repository import UserContext
+from database.repository import UserContext
 
 
 def build_system_prompt(user_context: UserContext, account_name: str | None) -> str:

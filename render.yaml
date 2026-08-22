@@ -2,9 +2,9 @@ services:
   - type: web
     name: parcelpilot-backend
     runtime: python
-    rootDir: .
-    buildCommand: pip install -r backend/requirements.txt && python -m backend.scripts.run_ingestion
-    startCommand: uvicorn backend.main:app --host 0.0.0.0 --port $PORT
+    rootDir: backend
+    buildCommand: pip install -r requirements.txt && python -m scripts.run_ingestion
+    startCommand: uvicorn main:app --host 0.0.0.0 --port $PORT
     envVars:
       - key: LLM_PROVIDER
         sync: false

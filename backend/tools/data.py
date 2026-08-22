@@ -8,9 +8,9 @@ from __future__ import annotations
 
 from sqlalchemy.orm import Session
 
-from backend.database import repository as repo
-from backend.database.models import Account, Order, Ticket
-from backend.database.repository import AccessDeniedError, UserContext
+from database import repository as repo
+from database.models import Account, Order, Ticket
+from database.repository import AccessDeniedError, UserContext
 
 
 def _account_to_dict(a: Account) -> dict:
