@@ -13,7 +13,7 @@ services:
       - key: GEMINI_API_KEY
         sync: false
       - key: CORS_ORIGINS
-        sync: false
+        value: http://localhost:5173,http://127.0.0.1:5173,https://parcelpilot-ai-frontend.onrender.com
       - key: APP_ENV
         value: production
 
