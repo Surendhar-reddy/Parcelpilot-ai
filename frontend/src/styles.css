@@ -1,13 +1,13 @@
 :root {
-  --surface-1: #f7f8fa;
+  --surface-1: #f4f6f8;
   --surface-2: #ffffff;
-  --border: #e2e5ea;
-  --text-primary: #1a1d24;
+  --border: #dfe4ea;
+  --text-primary: #18212b;
   --text-secondary: #5b6270;
   --text-muted: #8a90a0;
   --bg-accent: #eaf0ff;
   --text-accent: #3559e0;
-  --fill-accent: #3559e0;
+  --fill-accent: #176b5b;
   --on-accent: #ffffff;
   --bg-success: #e6f6ec;
   --text-success: #1c8a4b;
@@ -15,15 +15,15 @@
   --text-warning: #a4670a;
   --bg-danger: #fdeaea;
   --text-danger: #c22c2c;
-  --font-mono: "SFMono-Regular", Consolas, "Liberation Mono", Menlo, monospace;
+  --fill-accent-hover: #0f574a;
 }
 
 * { box-sizing: border-box; }
 
 body {
   margin: 0;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
-  background: var(--surface-1);
+  font-family: "Avenir Next", "Trebuchet MS", sans-serif;
+  background: #e9edf0;
   color: var(--text-primary);
 }
 
@@ -35,5 +35,124 @@ body {
 
 button { font-family: inherit; }
 input { font-family: inherit; }
+
+.app-shell {
+  width: min(100%, 760px);
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--surface-1);
+  box-shadow: 0 0 36px rgba(24, 33, 43, 0.08);
+}
+
+.login-shell {
+  max-width: 520px;
+  justify-content: center;
+  background: var(--surface-2);
+}
+
+.app-header {
+  padding: 16px 22px !important;
+  background: var(--surface-2) !important;
+  border-bottom: 1px solid var(--border) !important;
+}
+
+.app-title {
+  color: var(--text-primary);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.account-name {
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.sign-out-button {
+  padding: 7px 10px;
+  border: 1px solid var(--border) !important;
+  border-radius: 7px;
+  color: var(--text-secondary) !important;
+}
+
+.sign-out-button:hover {
+  background: var(--surface-1) !important;
+  color: var(--text-primary) !important;
+}
+
+.view-tabs button {
+  transition: color 160ms ease, background 160ms ease;
+}
+
+.view-tabs button:hover {
+  background: var(--surface-1) !important;
+}
+
+.chat-messages {
+  scrollbar-color: #cbd3d9 transparent;
+  scrollbar-width: thin;
+}
+
+.chat-composer {
+  padding: 14px 16px 16px !important;
+  background: var(--surface-2);
+}
+
+.chat-composer input {
+  min-width: 0;
+  border-radius: 9px !important;
+  border-color: var(--border) !important;
+  background: var(--surface-1) !important;
+}
+
+.chat-composer input:focus {
+  border-color: var(--fill-accent) !important;
+  box-shadow: 0 0 0 3px rgba(23, 107, 91, 0.12);
+}
+
+.chat-composer button {
+  min-width: 42px;
+  border-radius: 9px !important;
+  background: var(--fill-accent) !important;
+  transition: background 160ms ease, transform 160ms ease;
+}
+
+.chat-composer button:not(:disabled):hover {
+  background: var(--fill-accent-hover) !important;
+  transform: translateY(-1px);
+}
+
+.login-screen {
+  width: 100%;
+}
+
+.login-kicker {
+  margin-bottom: 10px;
+  color: var(--text-accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.login-error {
+  padding: 9px 12px;
+  border-radius: 7px;
+  background: var(--bg-danger);
+}
+
+@media (max-width: 600px) {
+  .app-shell {
+    width: 100%;
+    box-shadow: none;
+  }
+
+  .app-header {
+    padding: 14px 16px !important;
+  }
+}
 
 @keyframes dot { 0%, 100% { opacity: .25; } 50% { opacity: 1; } }

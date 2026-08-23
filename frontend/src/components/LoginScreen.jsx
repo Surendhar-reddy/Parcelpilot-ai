@@ -13,6 +13,7 @@ export default function LoginScreen({ onLogin }) {
 
   return (
     <div
+      className="login-screen"
       style={{
         display: "flex",
         flexDirection: "column",
@@ -36,6 +37,7 @@ export default function LoginScreen({ onLogin }) {
       >
         <i className="ti ti-truck-delivery" style={{ fontSize: 22, color: "var(--text-accent)" }} aria-hidden="true"></i>
       </div>
+      <div className="login-kicker">Customer support workspace</div>
       <h2 style={{ fontSize: 18, fontWeight: 500, color: "var(--text-primary)", margin: "0 0 6px" }}>
         ParcelPilot Support
       </h2>
@@ -51,7 +53,7 @@ export default function LoginScreen({ onLogin }) {
       >
         Sign in as your account to access your shipments, tickets, and get instant support.
       </p>
-      {error && <p style={{ color: "var(--text-danger)", fontSize: 12 }}>{error}</p>}
+      {error && <p className="login-error" style={{ color: "var(--text-danger)", fontSize: 12 }}>{error}</p>}
       <div style={{ display: "flex", flexDirection: "column", gap: 8, width: "100%", maxWidth: 340 }}>
         {users.map((u) => (
           <button

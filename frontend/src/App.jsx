@@ -105,7 +105,7 @@ export default function App() {
 
   if (!session) {
     return (
-      <div style={{ width: "100%", maxWidth: 480 }}>
+      <div className="app-shell login-shell">
         <LoginScreen onLogin={handleLogin} />
       </div>
     );
@@ -113,6 +113,7 @@ export default function App() {
 
   return (
     <div
+      className="app-shell"
       style={{
         width: "100%",
         maxWidth: 480,
@@ -124,6 +125,7 @@ export default function App() {
     >
       {/* Header */}
       <div
+        className="app-header"
         style={{
           display: "flex",
           alignItems: "center",
@@ -134,12 +136,14 @@ export default function App() {
         }}
       >
         <div>
-          <div style={{ fontSize: 14, fontWeight: 500 }}>{session.display_name}</div>
+          <div className="app-title">ParcelPilot Support</div>
+          <div className="account-name">{session.display_name}</div>
           <div style={{ fontSize: 11, color: "var(--text-muted)" }}>
             {session.role === "internal" ? "Internal ops user" : session.account_id}
           </div>
         </div>
         <button
+          className="sign-out-button"
           onClick={() => setSession(null)}
           style={{ fontSize: 12, background: "transparent", border: "none", color: "var(--text-muted)", cursor: "pointer" }}
         >
@@ -148,7 +152,7 @@ export default function App() {
       </div>
 
       {/* Tabs */}
-      <div style={{ display: "flex", borderBottom: "0.5px solid var(--border)", background: "var(--surface-2)" }}>
+      <div className="view-tabs" style={{ display: "flex", borderBottom: "0.5px solid var(--border)", background: "var(--surface-2)" }}>
         {["chat", "orders", "tickets"].map((v) => (
           <button
             key={v}
@@ -176,7 +180,7 @@ export default function App() {
 
       {view === "chat" && (
         <>
-          <div style={{ flex: 1, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
+          <div className="chat-messages" style={{ flex: 1, overflowY: "auto", padding: 16, display: "flex", flexDirection: "column", gap: 14 }}>
             {messages.map((m, i) => (
               <Bubble key={i} msg={m} isLast={i === messages.length - 1} onConfirm={handleConfirm} />
             ))}
@@ -222,7 +226,7 @@ export default function App() {
             </div>
           )}
 
-          <div style={{ display: "flex", gap: 8, padding: 12, borderTop: "0.5px solid var(--border)" }}>
+          <div className="chat-composer" style={{ display: "flex", gap: 8, padding: 12, borderTop: "0.5px solid var(--border)" }}>
             <input
               value={input}
               onChange={(e) => setInput(e.target.value)}
@@ -241,6 +245,7 @@ export default function App() {
               }}
             />
             <button
+              aria-label="Send message"
               onClick={() => send(input)}
               disabled={busy || !input.trim()}
               style={{
